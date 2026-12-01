@@ -11,7 +11,8 @@
   "dependencies": {
     "fast-xml-parser": "^4.5.0",
     "js-yaml": "^4.1.0",
-    "markdown-it": "^14.1.0"
+    "markdown-it": "^14.1.0",
+    "qrcode": "^1.5.4"
   },
   "devDependencies": {
     "express": "^4.21.2",

@@ -21,6 +21,7 @@ const path = require('path');
 const MarkdownIt = require('markdown-it');
 const yaml = require('js-yaml');
 const { XMLParser } = require('fast-xml-parser');
+const QRCode = require('qrcode');
 
 const ROOT = __dirname;
 // DIST_DIR lets you build outside OneDrive, which holds handles on synced
@@ -693,6 +694,25 @@ ${a.body}
 }
 
 /* ---------------------------- workshop app ---------------------------- */
+const linkKind = (url) => /\/\/play\.google\.com\//.test(url) ? 'Google Play'
+  : /\/\/apps\.apple\.com\//.test(url) ? 'App Store'
+    : 'Web app';
+
+// Dark modules on a light tile with the standard four-module quiet zone:
+// a code drawn in the site's dark palette would not scan.
+function qrSvg(url, label) {
+  const { size, data } = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules;
+  const quiet = 4;
+  const box = size + quiet * 2;
+  let d = '';
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (data[y * size + x]) d += `M${x + quiet},${y + quiet}h1v1h-1z`;
+    }
+  }
+  return `<svg class="qr__code" viewBox="0 0 ${box} ${box}" role="img" aria-label="${esc(label)}" shape-rendering="crispEdges"><rect width="${box}" height="${box}" fill="#f6f0e2"/><path d="${d}" fill="#18242f"/></svg>`;
+}
+
 function appPage(cms, app) {
   const { site, footer } = cms;
 
@@ -705,6 +725,14 @@ function appPage(cms, app) {
 
   const storeCtas = [2, 3].map((n) => !app['liveUrl' + n] ? ''
     : `<a class="btn-primary" href="${esc(app['liveUrl' + n])}" target="_blank" rel="noopener">${esc(app['liveLabel' + n])} <span>↗</span></a>`).join('\n            ');
+
+  // An available app gets a scannable code for each hosted link, so a visitor
+  // at a desk can open it on a phone. Downloads and unreleased apps get none.
+  const qrLinks = app.status.key === 'IN DEVELOPMENT' ? []
+    : ['', 2, 3].filter((n) => app['liveUrl' + n] && !(n === '' && app.isDownload)).map((n) => app['liveUrl' + n]);
+  const qrRow = !qrLinks.length ? '' : `<div class="apphead__qr">
+            ${qrLinks.map((url) => `<a class="qr" href="${esc(url)}" target="_blank" rel="noopener">${qrSvg(url, `QR code for ${app.name}, ${linkKind(url)}`)}<span class="qr__label">${esc(linkKind(url))}</span></a>`).join('\n            ')}
+          </div>`;
 
   const footLinks = !app.liveUrl ? [] : [
     app.isDownload
@@ -738,6 +766,7 @@ function appPage(cms, app) {
             ${storeCtas}
             <a class="btn-ghost" href="${esc(site.cta.href)}">${esc(site.cta.label)}</a>
           </div>
+          ${qrRow}
         </div>
       </div>
     </div>
