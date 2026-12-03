@@ -106,6 +106,7 @@
   .controls-note { color: var(--silt); font-size: 15px; margin-top: 12px; }
   kbd { font-family: var(--mono); font-size: 13px; background: #0e1d33; border: 1px solid #2a4366; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: var(--ink); white-space: nowrap; }
 
+  [hidden] { display: none !important; }   /* .btn sets display, which would otherwise show hidden buttons */
   .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .dlcard { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: grid; gap: 10px; align-content: start; }
   .dlcard .meta { font-family: var(--mono); font-size: 13px; color: var(--silt); }
@@ -276,17 +277,19 @@
       <h2>Download the beta</h2>
       <p class="lede">Mutant Tide is in development. The beta below is a work in progress, and feedback is very welcome.</p>
       <div class="downloads">
-        <div class="dlcard" data-file="downloads/MutantTide-Windows-Beta.zip">
+        <div class="dlcard" data-file="downloads/MutantTide-Windows-Setup.exe">
           <span class="pill wait" data-pill>Checking…</span>
           <h3>Windows</h3>
           <div class="meta" data-meta>Windows 10 or 11, 64-bit</div>
           <div class="status" data-status></div>
-          <a class="btn" data-link href="downloads/MutantTide-Windows-Beta.zip" hidden>Download for Windows (.zip)</a>
+          <a class="btn" data-link href="downloads/MutantTide-Windows-Setup.exe" hidden>Download for Windows</a>
           <ol>
-            <li>Unzip the whole folder, then run <strong>MutantTide.exe</strong>.</li>
+            <li>Open the downloaded <strong>MutantTide-Windows-Setup.exe</strong>.</li>
             <li>If Windows says it protected your PC, choose <strong>More info → Run anyway</strong>. The beta isn't code-signed yet.</li>
+            <li>Click through the installer. No admin password is needed, and the game appears in your Start menu.</li>
             <li>A gamepad is recommended; keyboard works too.</li>
           </ol>
+          <div class="controls-note">No-install option: <a href="downloads/MutantTide-Windows-Beta.zip">portable .zip</a> (unzip the whole folder, then run MutantTide.exe).</div>
         </div>
         <div class="dlcard" data-file="downloads/MutantTide-Mac-Beta.zip">
           <span class="pill wait" data-pill>Checking…</span>
